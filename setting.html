@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Settings - YouTube Auto Reply</title>
+    <style>
+        body {
+            width: 280px;
+            padding: 20px;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+        button {
+            width: 100%;
+            padding: 10px 0;
+            background: #4caf50;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .footer {
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.8;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h3>⚙️ Settings</h3>
+    <form id="settings-form">
+        <label for="api-key">API Key:</label>
+        <input type="text" id="api-key" name="api-key" placeholder="Nhập API Key" required>
+
+        <label for="prompt">Prompt:</label>
+        <textarea id="prompt" name="prompt" placeholder="Nhập prompt cho AI" required></textarea>
+
+        <button type="submit">Lưu cấu hình</button>
+    </form>
+    <div class="footer">Extension v1.0</div>
+
+    <script>
+        // Load dữ liệu đã lưu nếu có
+        document.addEventListener('DOMContentLoaded', () => {
+            chrome.storage.local.get(['apiKey', 'prompt'], (result) => {
+                if(result.apiKey) document.getElementById('api-key').value = result.apiKey;
+                if(result.prompt) document.getElementById('prompt').value = result.prompt;
+            });
+        });
+
+        // Lưu dữ liệu khi submit form
+        document.getElementById('settings-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const apiKey = document.getElementById('api-key').value.trim();
+            const prompt = document.getElementById('prompt').value.trim();
+
+            chrome.storage.local.set({ apiKey, prompt }, () => {
+                alert('Lưu cấu hình thành công!');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <style>
+    body {
+      width: 320px;
+      padding: 0;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      min-height: 300px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px 20px 15px 20px;
+    }
+
+    .header h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .tabs {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      margin: 0 20px;
+      border-radius: 10px;
+      padding: 5px;
+    }
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 5px;
+      cursor: pointer;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .tab.active {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .tab:not(.active) {
+      opacity: 0.7;
+    }
+
+    .tab:not(.active):hover {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-content {
+      display: none;
+      padding: 20px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Main Tab Styles */
+    .status-section {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .status-text {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .toggle-label {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 30px;
+      background: #ccc;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .toggle-input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+    }
+
+    .toggle-input:checked+.toggle-slider {
+      transform: translateX(30px);
+    }
+
+    .toggle-label.active {
+      background: #4caf50;
+    }
+
+    .status-text.active {
+      color: #4caf50;
+    }
+
+    .status-text.inactive {
+      color: #ff9800;
+    }
+
+    .controls-section {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .control-item {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .control-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-button {
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .control-button:hover {
+      background: #45a049;
+    }
+
+    .control-button.danger {
+      background: #f44336;
+    }
+
+    .control-button.danger:hover {
+      background: #da190b;
+    }
+
+    /* Settings Tab Styles */
+    .settings-form {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 5px;
+      opacity: 0.9;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #333;
+      box-sizing: border-box;
+    }
+
+    .form-input:focus {
+      outline: none;
+      background: white;
+      box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+
+    .form-input.textarea {
+      resize: vertical;
+      min-height: 60px;
+      font-family: inherit;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+    }
+
+    .save-button {
+      width: 100%;
+      background: #4caf50;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .save-button:hover {
+      background: #45a049;
+    }
+
+    .save-status {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .save-status.show {
+      opacity: 1;
+    }
+
+    .save-status.success {
+      color: #4caf50;
+    }
+
+    .save-status.error {
+      color: #f44336;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.8;
+      padding: 0 20px 20px 20px;
+    }
+
+    .small-text {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .api-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+
+    .api-status.connected {
+      background: #4caf50;
+      color: white;
+    }
+
+    .api-status.disconnected {
+      background: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h3>🤖 YouTube Auto Reply</h3>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="main">
+      <span>🏠 Chính</span>
+    </div>
+    <div class="tab" data-tab="settings">
+      <span>⚙️ Cài đặt</span>
+    </div>
+  </div>
+
+  <!-- Main Tab -->
+  <div id="main-tab" class="tab-content active">
+    <div class="status-section">
+      <div id="status-text" class="status-text inactive">Đang TẮT</div>
+      <div class="toggle-container">
+        <span class="small-text">TẮT</span>
+        <label id="toggle-label" class="toggle-label">
+          <input type="checkbox" id="toggle-switch" class="toggle-input">
+          <span class="toggle-slider"></span>
+        </label>
+        <span class="small-text">BẬT</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Tab -->
+  <div id="settings-tab" class="tab-content">
+    <div class="settings-form">
+      <div class="form-group">
+        <label class="form-label">
+          API Key
+          <span id="api-status" class="api-status disconnected">Chưa kết nối</span>
+        </label>
+        <input type="password" id="api-key" class="form-input" placeholder="Nhập API key của bạn...">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Prompt </label>
+        <textarea id="default-prompt" class="form-input textarea" placeholder="Cảm ơn bạn đã xem video! 😊">Detect the language of the viewer comment and reply thoughtfully in the same language.  
+Respond naturally and warmly, avoiding overwhelming or too many questions.  
+You can include a friendly comment or one gentle follow-up question to engage the viewer.  
+Be neutral and avoid offense.</textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Độ trễ (giây)</label>
+          <input type="number" id="reply-delay" class="form-input" placeholder="2" min="1" max="60">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số lượng tối đa</label>
+          <input type="number" id="max-replies" class="form-input" placeholder="50" min="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Từ khóa bỏ qua (cách nhau bằng dấu phẩy)</label>
+        <input type="text" id="ignore-keywords" class="form-input" placeholder="spam, bot, fake">
+      </div>
+
+      <button id="save-settings" class="save-button">💾 Lưu cài đặt</button>
+      <div id="save-status" class="save-status"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="small-text">Extension v1.0</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+
+{
+  "manifest_version": 3,
+  "name": "YouTube Auto Reply with Gemini",
+  "version": "1.0",
+  "description": "Automatically replies to YouTube comments using Gemini AI.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://www.youtube.com/*"],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "author": "Minh Dev Lo"
+}
